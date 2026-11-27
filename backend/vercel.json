@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/diagnose.ts": { "maxDuration": 30 },
+    "api/diagnose.ts": { "maxDuration": 60 },
     "api/feedback.ts": { "maxDuration": 10 }
   }
 }
