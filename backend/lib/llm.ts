@@ -32,15 +32,27 @@ export async function callLlm(args: {
     },
   };
 
-  const res = await fetch(`${GEMINI_URL}?key=${key}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const detail = await res.text();
-    throw new Error(`LLM HTTP ${res.status}: ${detail.slice(0, 300)}`);
+  // Free-tier Gemini can queue for minutes under load; fail fast and retry once
+  // so the client gets a clean error instead of a gateway timeout.
+  let res: globalThis.Response | undefined;
+  let lastErr = '';
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      res = await fetch(`${GEMINI_URL}?key=${key}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(22_000),
+      });
+      if (res.ok) break;
+      lastErr = `LLM HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`;
+      if (res.status !== 503 && res.status !== 429) throw new Error(lastErr);
+    } catch (e) {
+      lastErr = (e as Error).message;
+    }
+    res = undefined;
   }
+  if (!res) throw new Error(lastErr || 'LLM unreachable');
   const data = await res.json();
   const text: string | undefined = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!text) throw new Error('LLM returned no content');
