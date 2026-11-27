@@ -4,7 +4,7 @@
 import { systemPrompt, userPrompt } from './prompt.js';
 import type { LlmResult, NoiseContext } from './schema.js';
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL ?? 'gemini-2.0-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL ?? 'gemini-flash-latest';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 export async function callLlm(args: {
