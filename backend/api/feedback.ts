@@ -4,9 +4,12 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-export default async function handler(req: Request): Promise<Response> {
-  if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+// Vercel Node runtime: HTTP-method named exports use the Web handler signature.
+export function GET(): Response {
+  return json({ error: 'method_not_allowed' }, 405);
+}
 
+export async function POST(req: Request): Promise<Response> {
   let body: any;
   try { body = await req.json(); } catch { return json({ error: 'invalid_json' }, 400); }
 
