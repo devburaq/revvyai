@@ -13,7 +13,7 @@ enum APIError: LocalizedError {
 
 struct APIClient {
     /// Set to your Vercel deployment.
-    static var baseURL = URL(string: "https://YOUR-PROJECT.vercel.app")!
+    static var baseURL = URL(string: "https://revvyai-mbo10.vercel.app")!
 
     static func diagnose(
         audioURL: URL,
