@@ -17,6 +17,15 @@ revvyai/
     RevvyAI/          SwiftUI kaynakları (12 dosya) — README-SETUP.md ile kur
 ```
 
+## Canlı durum (28 Kas 2026 — kurulum tamamlandı)
+
+- **Repo**: https://github.com/devburaq/revvyai (private)
+- **Backend**: https://revvyai-mbo10.vercel.app — `/api/diagnose`, `/api/feedback`, `/api/ping` canlı ve uçtan uca test edildi
+- **Supabase**: proje `revvyai` (kpkozsaztyharqcspvri) — şema + 50 satır seed yüklü
+- **Model**: `gemini-flash-latest`, yoğunlukta otomatik `gemini-3.5-flash-lite` yedeği (lib/llm.ts)
+- **Test**: `/api/ping?m=<model>` Gemini gecikmesini ölçer (lansman öncesi silinebilir)
+- Kalan adımlar: iOS Xcode kurulumu (aşağıda 4) + RevenueCat (6). Apify actor (5) opsiyonel.
+
 ## Uçtan uca kurulum sırası (~1 saat)
 
 1. **Supabase** (10 dk): yeni proje → SQL editor → `backend/supabase/schema.sql`, sonra `seed_costs.sql` çalıştır. `SUPABASE_URL` + service role key'i not al.
