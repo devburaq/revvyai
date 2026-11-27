@@ -1,0 +1,38 @@
+{
+  "title": "RevvyAI repair cost refresher",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "entries": {
+      "title": "Entries",
+      "type": "array",
+      "description": "One object per repair_code to refresh: {\"repair_code\":\"brake_pads_worn\",\"url\":\"https://.../brake-pad-replacement-cost\",\"state\":\"US\"}. Add state-level estimator URLs as you find them.",
+      "editor": "json",
+      "prefill": [
+        { "repair_code": "brake_pads_worn", "url": "https://repairpal.com/estimator/brake-pad-replacement-cost", "state": "US" }
+      ]
+    },
+    "supabaseUrl": {
+      "title": "Supabase URL",
+      "type": "string",
+      "description": "https://xxxx.supabase.co — leave empty to only push a dataset.",
+      "editor": "textfield",
+      "isSecret": false
+    },
+    "supabaseServiceKey": {
+      "title": "Supabase service role key",
+      "type": "string",
+      "description": "Service role key for the upsert. Stored encrypted by Apify.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "proxy": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Apify Proxy recommended.",
+      "editor": "proxy",
+      "prefill": { "useApifyProxy": true }
+    }
+  },
+  "required": ["entries"]
+}
