@@ -5,7 +5,11 @@ import { systemPrompt, userPrompt } from './prompt.js';
 import type { LlmResult, NoiseContext } from './schema.js';
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL ?? 'gemini-flash-latest';
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+// Free-tier traffic from datacenter IPs gets queued on the flagship flash model;
+// the lite model answers in <1s, so it is the resilience fallback.
+const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL ?? 'gemini-3.5-flash-lite';
+const urlFor = (m: string) =>
+  `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
 
 export async function callLlm(args: {
   audioBase64: string;
@@ -32,17 +36,18 @@ export async function callLlm(args: {
     },
   };
 
-  // Free-tier Gemini can queue for minutes under load; fail fast and retry once
-  // so the client gets a clean error instead of a gateway timeout.
+  // Attempt 1: primary model (best audio quality). If it is queued/overloaded,
+  // attempt 2 falls back to the lite model so the user still gets an answer.
   let res: globalThis.Response | undefined;
   let lastErr = '';
   for (let attempt = 0; attempt < 2; attempt++) {
+    const model = attempt === 0 ? GEMINI_MODEL : FALLBACK_MODEL;
     try {
-      res = await fetch(`${GEMINI_URL}?key=${key}`, {
+      res = await fetch(`${urlFor(model)}?key=${key}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(body),
-        signal: AbortSignal.timeout(22_000),
+        signal: AbortSignal.timeout(attempt === 0 ? 18_000 : 25_000),
       });
       if (res.ok) break;
       lastErr = `LLM HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`;
