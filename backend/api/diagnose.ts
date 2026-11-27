@@ -8,8 +8,6 @@ import { callLlm } from '../lib/llm.js';
 import { enrichCosts, logSession } from '../lib/costs.js';
 import type { DiagnoseResponse, NoiseContext } from '../lib/schema.js';
 
-export const config = { api: { bodyParser: false } };
-
 const MAX_AUDIO_BYTES = 1_500_000; // ~1.5 MB hard cap
 const CONTEXTS: NoiseContext[] = ['idle', 'accelerating', 'braking', 'turning', 'driving', 'startup'];
 
@@ -24,11 +22,12 @@ function rateLimited(deviceId: string): boolean {
   return h.n > 6; // 6 calls/min/device
 }
 
-export default async function handler(req: Request): Promise<Response> {
-  if (req.method !== 'POST') {
-    return json({ error: 'method_not_allowed' }, 405);
-  }
+// Vercel Node runtime: HTTP-method named exports use the Web handler signature.
+export function GET(): Response {
+  return json({ error: 'method_not_allowed' }, 405);
+}
 
+export async function POST(req: Request): Promise<Response> {
   let form: FormData;
   try {
     form = await req.formData();
