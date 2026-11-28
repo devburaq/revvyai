@@ -49,7 +49,12 @@ struct APIClient {
         guard http.statusCode == 200 else {
             throw APIError.badStatus(http.statusCode, String(data: data, encoding: .utf8) ?? "")
         }
-        return try JSONDecoder().decode(DiagnoseResponse.self, from: data)
+        do {
+            return try JSONDecoder().decode(DiagnoseResponse.self, from: data)
+        } catch {
+            // Surface what the server actually sent so decode mismatches are debuggable.
+            throw APIError.badStatus(http.statusCode, "decode failed: \(error)\nbody: \(String(data: data.prefix(400), encoding: .utf8) ?? "<non-utf8>")")
+        }
     }
 
     static func sendFeedback(
@@ -74,7 +79,7 @@ struct APIClient {
         let boundary = "revvy-\(UUID().uuidString)"
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
-        req.timeoutInterval = 25
+        req.timeoutInterval = 75 // Gemini + fallback can take up to ~60 s under load
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
 
         var body = Data()
