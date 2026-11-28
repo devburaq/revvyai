@@ -22,7 +22,7 @@ struct SettingsView: View {
                         .onDelete { app.vehicles.remove(atOffsets: $0) }
                 }
                 Section("About") {
-                    Link("Privacy Policy", destination: URL(string: "https://revvyai.app/privacy")!)
+                    Link("Privacy Policy", destination: URL(string: "https://revvyai-mbo10.vercel.app/api/privacy")!)
                     Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     Link("Contact support", destination: URL(string: "mailto:support@revvyai.app")!)
                     HStack {
