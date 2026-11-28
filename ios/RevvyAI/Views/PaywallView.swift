@@ -62,7 +62,7 @@ struct PaywallView: View {
                 HStack(spacing: 16) {
                     Button("Restore") { purchase { try await app.purchases.restore() } }
                     Link("Terms", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                    Link("Privacy", destination: URL(string: "https://revvyai.app/privacy")!)
+                    Link("Privacy", destination: URL(string: "https://revvyai-mbo10.vercel.app/api/privacy")!)
                 }
                 .font(.caption2).foregroundStyle(.secondary)
             }
