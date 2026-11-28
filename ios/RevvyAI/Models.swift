@@ -49,7 +49,7 @@ struct Diagnosis: Codable, Identifiable, Hashable {
     }
 }
 
-struct DiagnoseResponse: Codable {
+struct DiagnoseResponse: Codable, Equatable {
     let diagnoses: [Diagnosis]
     let followup_questions: [String]
     let recording_quality: RecordingQuality
