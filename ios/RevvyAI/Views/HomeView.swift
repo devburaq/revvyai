@@ -102,7 +102,7 @@ struct DiagnoseFlowView: View {
                 step = .result(resp, vehicle, ctx)
             }
         } catch {
-            errorText = "Couldn't reach the diagnosis service. Check your connection and try again — nothing was charged."
+            errorText = "Couldn't reach the diagnosis service. Check your connection and try again — nothing was charged.\n\n[\(error.localizedDescription)]"
         }
     }
 }
