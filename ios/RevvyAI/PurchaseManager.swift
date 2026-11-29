@@ -29,7 +29,7 @@ enum RevvyProducts {
     static let single = "revvy_single"
     static let entitlement = "pro"
     /// RevenueCat public SDK key (starts with "appl_"). Safe to ship in the app.
-    static let revenueCatPublicKey = "appl_REPLACE_ME"
+    static let revenueCatPublicKey = "appl_SUujaIPezOYsjbDIFLnqrJiiXqJ"
 }
 
 #if canImport(RevenueCat)
