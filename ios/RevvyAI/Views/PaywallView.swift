@@ -6,6 +6,7 @@ struct PaywallView: View {
 
     @State private var showSingleOffer = false
     @State private var busy = false
+    @State private var purchaseError: String?
 
     var body: some View {
         ScrollView {
@@ -68,6 +69,11 @@ struct PaywallView: View {
             }
             .padding(24)
         }
+        .alert("Purchase failed", isPresented: .init(
+            get: { purchaseError != nil }, set: { if !$0 { purchaseError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(purchaseError ?? "") }
         .confirmationDialog("One-time option", isPresented: $showSingleOffer, titleVisibility: .visible) {
             Button("Single diagnosis — $2.99") {
                 purchase { try await app.purchases.purchaseSingle() }
@@ -89,8 +95,12 @@ struct PaywallView: View {
         busy = true
         Task {
             defer { busy = false }
-            try? await op()
-            onDismissToRecord()
+            do {
+                try await op()
+                onDismissToRecord()
+            } catch {
+                purchaseError = error.localizedDescription
+            }
         }
     }
 }
