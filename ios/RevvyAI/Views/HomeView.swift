@@ -23,7 +23,7 @@ struct DiagnoseFlowView: View {
     enum Step: Equatable {
         case record
         case vehicle(URL)
-        case analyzing(URL, Vehicle, NoiseContext)
+        case analyzing(URL, Vehicle, NoiseContext, String?, [String: Bool]?)
         case followUp(URL, Vehicle, NoiseContext, DiagnoseResponse)
         case result(DiagnoseResponse, Vehicle, NoiseContext)
         case paywall
@@ -46,16 +46,15 @@ struct DiagnoseFlowView: View {
                     }
                 case .vehicle(let url):
                     VehicleFormView { vehicle in
-                        step = .analyzing(url, vehicle, context)
+                        step = .analyzing(url, vehicle, context, nil, nil)
                     }
-                case .analyzing(let url, let vehicle, let ctx):
+                case .analyzing(let url, let vehicle, let ctx, let sessionId, let answers):
                     AnalyzingView()
-                        .task { await runDiagnosis(url: url, vehicle: vehicle, ctx: ctx) }
+                        .task { await runDiagnosis(url: url, vehicle: vehicle, ctx: ctx,
+                                                   sessionId: sessionId, answers: answers) }
                 case .followUp(let url, let vehicle, let ctx, let resp):
                     FollowUpView(questions: resp.followup_questions) { answers in
-                        step = .analyzing(url, vehicle, ctx)
-                        Task { await runDiagnosis(url: url, vehicle: vehicle, ctx: ctx,
-                                                  sessionId: resp.session_id, answers: answers) }
+                        step = .analyzing(url, vehicle, ctx, resp.session_id, answers)
                     }
                 case .result(let resp, let vehicle, let ctx):
                     ResultView(response: resp, vehicle: vehicle, context: ctx) {
@@ -101,6 +100,10 @@ struct DiagnoseFlowView: View {
                 app.save(resp, vehicle: vehicle, context: ctx)
                 step = .result(resp, vehicle, ctx)
             }
+        } catch is CancellationError {
+            // view was torn down mid-flight; not a real failure
+        } catch let e as URLError where e.code == .cancelled {
+            // duplicate/cancelled request; not a real failure
         } catch {
             errorText = "Couldn't reach the diagnosis service. Check your connection and try again — nothing was charged.\n\n[\(error.localizedDescription)]"
         }
