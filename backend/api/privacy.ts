@@ -54,7 +54,7 @@ const PAGE = `<!doctype html>
 <p>We will update this page when the policy changes; material changes will be noted in the app's release notes.</p>
 
 <h2>Contact</h2>
-<p>Questions or requests: <a href="mailto:support@revvyai.app">support@revvyai.app</a>, or use the Support link on the app's App Store page.</p>
+<p>Questions or requests: <a href="mailto:burakolgun242@gmail.com">burakolgun242@gmail.com</a>, or use the Support link on the app's App Store page.</p>
 </body></html>`;
 
 export function GET(): Response {
