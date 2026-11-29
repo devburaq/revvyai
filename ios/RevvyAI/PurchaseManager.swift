@@ -50,7 +50,7 @@ final class PurchaseManager: NSObject, PurchaseManaging, ObservableObject, Purch
         Task { await refreshEntitlement() }
     }
 
-    func purchasesDidUpdate(_ purchases: Purchases, customerInfo: CustomerInfo) {
+    func purchases(_ purchases: Purchases, receivedUpdated customerInfo: CustomerInfo) {
         apply(customerInfo)
     }
 
