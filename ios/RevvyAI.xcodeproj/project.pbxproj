@@ -7,43 +7,45 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		3E797A77A685C8AEDDB13CCE /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 28A6BAE11B130AE71816F728 /* RevenueCat */; };
-		6CA5D4CEDEC985EA689B7248 /* RevvyAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 329B8DC8D3479AA67D8E5562 /* RevvyAIApp.swift */; };
-		F9C337F5E527113B8D86B58E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C0E04324EF7EE9BBBE6C32 /* Models.swift */; };
+		A8711ED7C3AFB2BBD77F0CE6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 760D661023308B27461BED53 /* Assets.xcassets */; };
+		135E43F6A0EA7354152091F8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A43C6E6B641A5CAFA804E0A /* SettingsView.swift */; };
 		31BE5B3A6BBE894857674D5C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53795DA97E3E1ECC6E86BD23 /* AppState.swift */; };
-		B7A3AE17B24CCE5ABDEE7089 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DAAC0CFC23CCEF277F0035F /* PurchaseManager.swift */; };
+		326D4C3A68187284BA525A30 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA4D66350FA941AFDFE3F94 /* HomeView.swift */; };
+		3E797A77A685C8AEDDB13CCE /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 28A6BAE11B130AE71816F728 /* RevenueCat */; };
 		440ABAD6D19BA042CD73733B /* RecorderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD4599480169BE07F4D592A /* RecorderService.swift */; };
+		6CA5D4CEDEC985EA689B7248 /* RevvyAIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 329B8DC8D3479AA67D8E5562 /* RevvyAIApp.swift */; };
 		6CC9A54F48C03E1A6104D52A /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CA3762DC904D40E05DEFE5B /* APIClient.swift */; };
 		74BCD8CB57D490F80866C3C4 /* AnalyzingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2557600EC2D4CDE9627A0DD8 /* AnalyzingView.swift */; };
+		8148AEBB2764C367E061AAB9 /* RecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4BC5D3D7E144F356A786242 /* RecordView.swift */; };
+		85F49582606CBF6DCD62F441 /* VehicleFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6712FA12D5CA5D5B42BE470 /* VehicleFormView.swift */; };
+		8A0226562CDC1A4240650128 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B6BB941B391B0C45F0F97F /* PaywallView.swift */; };
 		ACA61CD9A5F14AC85633E584 /* FollowUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9978221A19E87C6CD90398 /* FollowUpView.swift */; };
 		B0DEF19F8FF44CAFFF44B979 /* GarageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3E39CF7904372C297D65EDF /* GarageView.swift */; };
-		326D4C3A68187284BA525A30 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEA4D66350FA941AFDFE3F94 /* HomeView.swift */; };
-		E7533F8A84B235EF09CD2129 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354581E03AF26BC5E4C30376 /* OnboardingView.swift */; };
-		8A0226562CDC1A4240650128 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B6BB941B391B0C45F0F97F /* PaywallView.swift */; };
-		8148AEBB2764C367E061AAB9 /* RecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4BC5D3D7E144F356A786242 /* RecordView.swift */; };
+		B7A3AE17B24CCE5ABDEE7089 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DAAC0CFC23CCEF277F0035F /* PurchaseManager.swift */; };
 		DE35CDE64806F0488A295F0F /* ResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DF239FECFD8E242295DAC01 /* ResultView.swift */; };
-		135E43F6A0EA7354152091F8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A43C6E6B641A5CAFA804E0A /* SettingsView.swift */; };
-		85F49582606CBF6DCD62F441 /* VehicleFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6712FA12D5CA5D5B42BE470 /* VehicleFormView.swift */; };
+		E7533F8A84B235EF09CD2129 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354581E03AF26BC5E4C30376 /* OnboardingView.swift */; };
+		F9C337F5E527113B8D86B58E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8C0E04324EF7EE9BBBE6C32 /* Models.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		329B8DC8D3479AA67D8E5562 /* RevvyAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevvyAIApp.swift; sourceTree = "<group>"; };
-		E8C0E04324EF7EE9BBBE6C32 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		53795DA97E3E1ECC6E86BD23 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
-		1DAAC0CFC23CCEF277F0035F /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
-		ADD4599480169BE07F4D592A /* RecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderService.swift; sourceTree = "<group>"; };
-		1CA3762DC904D40E05DEFE5B /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
-		2557600EC2D4CDE9627A0DD8 /* AnalyzingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzingView.swift; sourceTree = "<group>"; };
-		3F9978221A19E87C6CD90398 /* FollowUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowUpView.swift; sourceTree = "<group>"; };
-		A3E39CF7904372C297D65EDF /* GarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageView.swift; sourceTree = "<group>"; };
-		CEA4D66350FA941AFDFE3F94 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		354581E03AF26BC5E4C30376 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		760D661023308B27461BED53 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		19B6BB941B391B0C45F0F97F /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
-		E4BC5D3D7E144F356A786242 /* RecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordView.swift; sourceTree = "<group>"; };
-		9DF239FECFD8E242295DAC01 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
-		8A43C6E6B641A5CAFA804E0A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		A6712FA12D5CA5D5B42BE470 /* VehicleFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleFormView.swift; sourceTree = "<group>"; };
+		1CA3762DC904D40E05DEFE5B /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		1DAAC0CFC23CCEF277F0035F /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
+		2557600EC2D4CDE9627A0DD8 /* AnalyzingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyzingView.swift; sourceTree = "<group>"; };
+		329B8DC8D3479AA67D8E5562 /* RevvyAIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevvyAIApp.swift; sourceTree = "<group>"; };
+		354581E03AF26BC5E4C30376 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		3F9978221A19E87C6CD90398 /* FollowUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowUpView.swift; sourceTree = "<group>"; };
+		53795DA97E3E1ECC6E86BD23 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		63110C3A3566DDE5712F8D69 /* RevvyAI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RevvyAI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A43C6E6B641A5CAFA804E0A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9DF239FECFD8E242295DAC01 /* ResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultView.swift; sourceTree = "<group>"; };
+		A3E39CF7904372C297D65EDF /* GarageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GarageView.swift; sourceTree = "<group>"; };
+		A6712FA12D5CA5D5B42BE470 /* VehicleFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleFormView.swift; sourceTree = "<group>"; };
+		ADD4599480169BE07F4D592A /* RecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderService.swift; sourceTree = "<group>"; };
+		CEA4D66350FA941AFDFE3F94 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E4BC5D3D7E144F356A786242 /* RecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordView.swift; sourceTree = "<group>"; };
+		E8C0E04324EF7EE9BBBE6C32 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,6 +60,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		458366400464425ACB5A7E2E /* RevvyAI */ = {
+			isa = PBXGroup;
+			children = (
+				329B8DC8D3479AA67D8E5562 /* RevvyAIApp.swift */,
+				E8C0E04324EF7EE9BBBE6C32 /* Models.swift */,
+				53795DA97E3E1ECC6E86BD23 /* AppState.swift */,
+				1DAAC0CFC23CCEF277F0035F /* PurchaseManager.swift */,
+				ADD4599480169BE07F4D592A /* RecorderService.swift */,
+				1CA3762DC904D40E05DEFE5B /* APIClient.swift */,
+				760D661023308B27461BED53 /* Assets.xcassets */,
+				F818C673802774D119461526 /* Views */,
+			);
+			path = RevvyAI;
+			sourceTree = "<group>";
+		};
 		56BDA9872E19878009853545 = {
 			isa = PBXGroup;
 			children = (
@@ -72,20 +89,6 @@
 				63110C3A3566DDE5712F8D69 /* RevvyAI.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		458366400464425ACB5A7E2E /* RevvyAI */ = {
-			isa = PBXGroup;
-			children = (
-				329B8DC8D3479AA67D8E5562 /* RevvyAIApp.swift */,
-				E8C0E04324EF7EE9BBBE6C32 /* Models.swift */,
-				53795DA97E3E1ECC6E86BD23 /* AppState.swift */,
-				1DAAC0CFC23CCEF277F0035F /* PurchaseManager.swift */,
-				ADD4599480169BE07F4D592A /* RecorderService.swift */,
-				1CA3762DC904D40E05DEFE5B /* APIClient.swift */,
-				F818C673802774D119461526 /* Views */,
-			);
-			path = RevvyAI;
 			sourceTree = "<group>";
 		};
 		F818C673802774D119461526 /* Views */ = {
@@ -152,10 +155,10 @@
 				Base,
 			);
 			mainGroup = 56BDA9872E19878009853545;
-			productRefGroup = 6FD6DC1DF0FBE9C78873241A /* Products */;
 			packageReferences = (
 				CABF6CEDF2A01D9B9AA71985 /* XCRemoteSwiftPackageReference "purchases-ios" */,
 			);
+			productRefGroup = 6FD6DC1DF0FBE9C78873241A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -169,6 +172,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A8711ED7C3AFB2BBD77F0CE6 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -200,6 +204,126 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin XCBuildConfiguration section */
+		1E2330B7C51A28B783DE3E47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 39SMBUWJL6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "RevvyAI records 10-second clips of your car's sound to analyze possible issues. Recordings are processed and not shared.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmpsignal.revvyai;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		4FB7CCF3EFAEFA8131537867 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8CF9586598BC6A4E617343A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E6D72F37A33DADE19A06E7BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 39SMBUWJL6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "RevvyAI records 10-second clips of your car's sound to analyze possible issues. Recordings are processed and not shared.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gmpsignal.revvyai;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7765ED22CAF6B08380216985 /* Build configuration list for PBXNativeTarget "RevvyAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6D72F37A33DADE19A06E7BB /* Debug */,
+				1E2330B7C51A28B783DE3E47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		87229C8701B942BFBC46C074 /* Build configuration list for PBXProject "RevvyAI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FB7CCF3EFAEFA8131537867 /* Debug */,
+				8CF9586598BC6A4E617343A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		CABF6CEDF2A01D9B9AA71985 /* XCRemoteSwiftPackageReference "purchases-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -218,113 +342,6 @@
 			productName = RevenueCat;
 		};
 /* End XCSwiftPackageProductDependency section */
-
-/* Begin XCBuildConfiguration section */
-		4FB7CCF3EFAEFA8131537867 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				ONLY_ACTIVE_ARCH = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
-		};
-		8CF9586598BC6A4E617343A8 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_NO_COMMON_BLOCKS = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		E6D72F37A33DADE19A06E7BB /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "RevvyAI records 10-second clips of your car's sound to analyze possible issues. Recordings are processed and not shared.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.gmpsignal.revvyai;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-			};
-			name = Debug;
-		};
-		1E2330B7C51A28B783DE3E47 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "RevvyAI records 10-second clips of your car's sound to analyze possible issues. Recordings are processed and not shared.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.gmpsignal.revvyai;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-			};
-			name = Release;
-		};
-/* End XCBuildConfiguration section */
-
-/* Begin XCConfigurationList section */
-		87229C8701B942BFBC46C074 /* Build configuration list for PBXProject "RevvyAI" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				4FB7CCF3EFAEFA8131537867 /* Debug */,
-				8CF9586598BC6A4E617343A8 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		7765ED22CAF6B08380216985 /* Build configuration list for PBXNativeTarget "RevvyAI" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				E6D72F37A33DADE19A06E7BB /* Debug */,
-				1E2330B7C51A28B783DE3E47 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-/* End XCConfigurationList section */
 	};
 	rootObject = FACD4905625B3F55B955E57E /* Project object */;
 }
