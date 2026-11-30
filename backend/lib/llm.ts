@@ -17,6 +17,7 @@ export async function callLlm(args: {
   year: string; make: string; model: string;
   context: NoiseContext;
   followupAnswers?: Record<string, boolean>;
+  lang?: 'en' | 'tr';
 }): Promise<LlmResult> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
