@@ -45,7 +45,12 @@ export function userPrompt(meta: {
   year: string; make: string; model: string; context: NoiseContext;
   followupAnswers?: Record<string, boolean>;
   lang?: 'en' | 'tr';
+  mode?: 'diagnose' | 'used_check';
+  mileageKm?: number;
+  notes?: string;
+  hasSecondClip?: boolean;
 }): string {
+  if (meta.mode === 'used_check') return usedCheckPrompt(meta);
   const lines = [
     `Vehicle: ${meta.year} ${meta.make} ${meta.model}`,
     `Noise occurs when: ${meta.context}`,
@@ -60,5 +65,34 @@ export function userPrompt(meta: {
     lines.push('LANGUAGE: Write "title", "explanation", "mechanic_script" and every follow-up question in natural Turkish (Türkçe), as a Turkish mechanic would say it to a car owner. Keep repair_code, urgency and recording_quality values exactly as specified in English.');
   }
   lines.push('The audio clip is attached. Diagnose now.');
+  return lines.join('\n');
+}
+
+// Pre-purchase inspection of a used car the user does NOT own yet.
+function usedCheckPrompt(meta: {
+  year: string; make: string; model: string;
+  lang?: 'en' | 'tr'; mileageKm?: number; notes?: string; hasSecondClip?: boolean;
+}): string {
+  const lines = [
+    'MODE: USED-CAR PRE-PURCHASE CHECK.',
+    'The user is a prospective buyer standing next to a used car that a seller is offering. They recorded the engine so they can decide whether the car is worth paying for a professional inspection (ekspertiz).',
+    `Vehicle: ${meta.year} ${meta.make} ${meta.model}`,
+  ];
+  if (meta.mileageKm) lines.push(`Odometer (seller-stated): ${meta.mileageKm} km`);
+  if (meta.notes) lines.push(`Buyer notes about the listing/car: ${meta.notes.slice(0, 400)}`);
+  lines.push(meta.hasSecondClip
+    ? 'Audio clip 1 = cold start and idle. Audio clip 2 = revving the engine in neutral (RPM up and down).'
+    : 'The audio clip = cold start and idle.');
+  lines.push(
+    'In ADDITION to the normal fields, return a "used_check" object:',
+    '{ "verdict": "worth_inspection" | "caution" | "avoid", "summary": string (1-2 sentences), "seller_questions": string[] (exactly 5 short, concrete questions to ask the seller, tied to what you heard and to known weak points of this model/engine), "inspection_points": string[] (exactly 3 things the professional inspector should specifically check), "negotiation_note": string (1 sentence on how findings could affect price, or empty) }',
+    'Verdict rules: "avoid" only for clearly serious sounds (rod knock, severe timing chain rattle, heavy misfire, transmission distress, loud bearing failure). "caution" when there is a plausible issue that needs explanation. "worth_inspection" when the engine sounds normal for its age. NEVER tell the user to buy the car; the best outcome is that it is worth a professional inspection.',
+    'For the "diagnoses" list: list the 3 most relevant possible issues (or known weak points to rule out); if the engine sounds healthy, give them LOW confidence (< 0.35) and urgency "green".',
+    'Do NOT return follow-up questions in this mode (return an empty array).',
+  );
+  if (meta.lang === 'tr') {
+    lines.push('LANGUAGE: Write title, explanation, mechanic_script, summary, seller_questions, inspection_points and negotiation_note in natural Turkish (Türkçe), as an experienced Turkish usta would say it. Keep repair_code, urgency, verdict and recording_quality values exactly as specified in English.');
+  }
+  lines.push('The audio is attached. Evaluate now.');
   return lines.join('\n');
 }
