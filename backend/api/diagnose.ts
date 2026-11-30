@@ -1,5 +1,5 @@
 // POST /api/diagnose  — multipart/form-data
-// fields: audio (file, m4a), year, make, model, context, state, device_id
+// fields: audio (file, m4a), year, make, model, context, state, device_id, lang (en|tr, optional)
 // optional (follow-up round): session_id, followup_answers (JSON {question: bool})
 //
 // Node runtime (not edge): we need ~base64 of a 160KB file + 20s headroom.
@@ -43,6 +43,7 @@ export async function POST(req: Request): Promise<Response> {
   const deviceId = str(form, 'device_id');
   const context = (str(form, 'context') || 'driving') as NoiseContext;
   const sessionId = str(form, 'session_id') || crypto.randomUUID();
+  const lang: 'en' | 'tr' = str(form, 'lang') === 'tr' ? 'tr' : 'en';
 
   if (!(audio instanceof File)) return json({ error: 'audio_file_required' }, 400);
   if (!year || !make || !model) return json({ error: 'vehicle_fields_required' }, 400);
@@ -67,7 +68,7 @@ export async function POST(req: Request): Promise<Response> {
   const audioMime = audio.type || 'audio/mp4';
 
   try {
-    const llm = await callLlm({ audioBase64, audioMime, year, make, model, context, followupAnswers });
+    const llm = await callLlm({ audioBase64, audioMime, year, make, model, context, followupAnswers, lang });
     const diagnoses = await enrichCosts(llm.diagnoses, state);
 
     const resp: DiagnoseResponse = {
