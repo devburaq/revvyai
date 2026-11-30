@@ -23,7 +23,19 @@ export interface Diagnosis {
   cost_local_source?: CostSource;
 }
 
+export type UsedCheckVerdict = 'worth_inspection' | 'caution' | 'avoid';
+
+/// Pre-purchase report for a used car the user is looking at (mode=used_check).
+export interface UsedCheck {
+  verdict: UsedCheckVerdict;         // never "buy" — best case is "worth an inspection"
+  summary: string;                   // 1-2 sentences
+  seller_questions: string[];        // up to 5
+  inspection_points: string[];       // up to 3, what to ask the inspector to check
+  negotiation_note: string;          // 1 sentence, may be empty
+}
+
 export interface DiagnoseResponse {
+  used_check?: UsedCheck;            // present only for mode=used_check
   diagnoses: Diagnosis[];            // always 1..3, ranked by confidence
   followup_questions: string[];      // present when top confidence < 0.6
   recording_quality: RecordingQuality;
@@ -55,6 +67,7 @@ export interface LlmDiagnosis {
 }
 
 export interface LlmResult {
+  used_check?: UsedCheck;
   diagnoses: LlmDiagnosis[];
   followup_questions: string[];
   recording_quality: RecordingQuality;
