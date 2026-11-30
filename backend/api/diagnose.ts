@@ -44,6 +44,10 @@ export async function POST(req: Request): Promise<Response> {
   const context = (str(form, 'context') || 'driving') as NoiseContext;
   const sessionId = str(form, 'session_id') || crypto.randomUUID();
   const lang: 'en' | 'tr' = str(form, 'lang') === 'tr' ? 'tr' : 'en';
+  const mode: 'diagnose' | 'used_check' = str(form, 'mode') === 'used_check' ? 'used_check' : 'diagnose';
+  const mileageKm = Math.max(0, Math.min(2_000_000, parseInt(str(form, 'mileage_km') || '0', 10) || 0)) || undefined;
+  const notes = str(form, 'notes').slice(0, 400) || undefined;
+  const audio2 = form.get('audio2');
 
   if (!(audio instanceof File)) return json({ error: 'audio_file_required' }, 400);
   if (!year || !make || !model) return json({ error: 'vehicle_fields_required' }, 400);
@@ -66,12 +70,18 @@ export async function POST(req: Request): Promise<Response> {
   const buf = Buffer.from(await audio.arrayBuffer());
   const audioBase64 = buf.toString('base64');
   const audioMime = audio.type || 'audio/mp4';
+  let audio2Base64: string | undefined, audio2Mime: string | undefined;
+  if (mode === 'used_check' && audio2 instanceof File && audio2.size >= 8_000 && audio2.size <= MAX_AUDIO_BYTES) {
+    audio2Base64 = Buffer.from(await audio2.arrayBuffer()).toString('base64');
+    audio2Mime = audio2.type || 'audio/mp4';
+  }
 
   try {
-    const llm = await callLlm({ audioBase64, audioMime, year, make, model, context, followupAnswers, lang });
+    const llm = await callLlm({ audioBase64, audioMime, year, make, model, context, followupAnswers, lang, mode, mileageKm, notes, audio2Base64, audio2Mime });
     const diagnoses = await enrichCosts(llm.diagnoses, state, lang);
 
     const resp: DiagnoseResponse = {
+      ...(llm.used_check ? { used_check: llm.used_check } : {}),
       diagnoses,
       followup_questions: llm.followup_questions,
       recording_quality: llm.recording_quality,
