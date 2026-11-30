@@ -18,6 +18,11 @@ export async function callLlm(args: {
   context: NoiseContext;
   followupAnswers?: Record<string, boolean>;
   lang?: 'en' | 'tr';
+  mode?: 'diagnose' | 'used_check';
+  mileageKm?: number;
+  notes?: string;
+  audio2Base64?: string;
+  audio2Mime?: string;
 }): Promise<LlmResult> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
@@ -27,8 +32,11 @@ export async function callLlm(args: {
     contents: [{
       role: 'user',
       parts: [
-        { text: userPrompt(args) },
+        { text: userPrompt({ ...args, hasSecondClip: !!args.audio2Base64 }) },
         { inline_data: { mime_type: args.audioMime, data: args.audioBase64 } },
+        ...(args.audio2Base64
+          ? [{ inline_data: { mime_type: args.audio2Mime ?? args.audioMime, data: args.audio2Base64 } }]
+          : []),
       ],
     }],
     generationConfig: {
@@ -64,7 +72,12 @@ export async function callLlm(args: {
   if (!text) throw new Error('LLM returned no content');
 
   const parsed = JSON.parse(text) as LlmResult;
-  return sanitize(parsed);
+  const clean = sanitize(parsed);
+  if (args.mode === 'used_check') {
+    clean.followup_questions = [];
+    clean.used_check = sanitizeUsedCheck(parsed.used_check);
+  }
+  return clean;
 }
 
 // Never trust model output blindly; enforce the invariants the product promises.
@@ -108,3 +121,16 @@ function sanitize(r: LlmResult): LlmResult {
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+function sanitizeUsedCheck(u: LlmResult['used_check']): NonNullable<LlmResult['used_check']> {
+  const verdicts = ['worth_inspection', 'caution', 'avoid'] as const;
+  const list = (x: unknown, n: number) =>
+    (Array.isArray(x) ? x : []).map((s) => String(s).slice(0, 200)).filter(Boolean).slice(0, n);
+  return {
+    verdict: u && verdicts.includes(u.verdict) ? u.verdict : 'caution',
+    summary: String(u?.summary ?? '').slice(0, 400),
+    seller_questions: list(u?.seller_questions, 5),
+    inspection_points: list(u?.inspection_points, 3),
+    negotiation_note: String(u?.negotiation_note ?? '').slice(0, 300),
+  };
+}
