@@ -1,0 +1,257 @@
+{
+ "as_of": "2026-11",
+ "currency": "TRY",
+ "note": "Orta segment binek; parça + işçilik; alt sınır özel servis/sanayi, üst sınır yetkili servis. Kaynaklar: eleman.net 2026 servis işçilik tablosu (16.04.2026), araclo.com 2026 ağır bakım ve akü rehberleri.",
+ "rows": {
+  "brake_pads_worn": {
+   "low": 3500,
+   "high": 8000,
+   "basis": "sourced"
+  },
+  "brake_rotors_warped": {
+   "low": 7000,
+   "high": 15000,
+   "basis": "sourced"
+  },
+  "brake_caliper_sticking": {
+   "low": 6000,
+   "high": 13000,
+   "basis": "sourced"
+  },
+  "wheel_bearing_failing": {
+   "low": 4000,
+   "high": 9000,
+   "basis": "sourced"
+  },
+  "cv_joint_worn": {
+   "low": 5000,
+   "high": 11000,
+   "basis": "sourced"
+  },
+  "ball_joint_worn": {
+   "low": 2500,
+   "high": 5500,
+   "basis": "sourced"
+  },
+  "control_arm_bushing": {
+   "low": 4500,
+   "high": 10000,
+   "basis": "sourced"
+  },
+  "sway_bar_link_worn": {
+   "low": 1500,
+   "high": 3500,
+   "basis": "estimate"
+  },
+  "strut_shock_worn": {
+   "low": 6000,
+   "high": 14000,
+   "basis": "sourced"
+  },
+  "strut_mount_worn": {
+   "low": 3500,
+   "high": 7000,
+   "basis": "sourced"
+  },
+  "tie_rod_end_worn": {
+   "low": 3000,
+   "high": 6000,
+   "basis": "sourced"
+  },
+  "serpentine_belt_worn": {
+   "low": 1500,
+   "high": 4000,
+   "basis": "estimate"
+  },
+  "belt_tensioner_failing": {
+   "low": 2500,
+   "high": 6000,
+   "basis": "estimate"
+  },
+  "alternator_bearing": {
+   "low": 4000,
+   "high": 12000,
+   "basis": "estimate"
+  },
+  "water_pump_failing": {
+   "low": 4000,
+   "high": 12000,
+   "basis": "estimate"
+  },
+  "ac_compressor_failing": {
+   "low": 12000,
+   "high": 35000,
+   "basis": "estimate"
+  },
+  "power_steering_pump": {
+   "low": 6000,
+   "high": 18000,
+   "basis": "estimate"
+  },
+  "power_steering_low_fluid": {
+   "low": 500,
+   "high": 1500,
+   "basis": "estimate"
+  },
+  "engine_oil_low": {
+   "low": 500,
+   "high": 6000,
+   "basis": "sourced"
+  },
+  "lifter_tick": {
+   "low": 6000,
+   "high": 25000,
+   "basis": "estimate"
+  },
+  "rod_knock": {
+   "low": 60000,
+   "high": 200000,
+   "basis": "estimate"
+  },
+  "timing_chain_rattle": {
+   "low": 12000,
+   "high": 32000,
+   "basis": "sourced"
+  },
+  "spark_misfire": {
+   "low": 2000,
+   "high": 9000,
+   "basis": "sourced"
+  },
+  "engine_mount_worn": {
+   "low": 2500,
+   "high": 7000,
+   "basis": "estimate"
+  },
+  "vacuum_leak": {
+   "low": 1000,
+   "high": 4000,
+   "basis": "estimate"
+  },
+  "exhaust_leak": {
+   "low": 1500,
+   "high": 6000,
+   "basis": "estimate"
+  },
+  "exhaust_heat_shield": {
+   "low": 500,
+   "high": 2000,
+   "basis": "estimate"
+  },
+  "muffler_failing": {
+   "low": 3000,
+   "high": 10000,
+   "basis": "estimate"
+  },
+  "catalytic_converter_rattle": {
+   "low": 10000,
+   "high": 45000,
+   "basis": "estimate"
+  },
+  "flex_pipe_leak": {
+   "low": 1500,
+   "high": 5000,
+   "basis": "estimate"
+  },
+  "turbo_whine_failing": {
+   "low": 15000,
+   "high": 50000,
+   "basis": "estimate"
+  },
+  "transmission_slipping": {
+   "low": 15000,
+   "high": 80000,
+   "basis": "estimate"
+  },
+  "torque_converter_shudder": {
+   "low": 9000,
+   "high": 40000,
+   "basis": "estimate"
+  },
+  "clutch_throwout_bearing": {
+   "low": 13000,
+   "high": 25000,
+   "basis": "sourced"
+  },
+  "clutch_worn": {
+   "low": 13000,
+   "high": 30000,
+   "basis": "sourced"
+  },
+  "differential_whine": {
+   "low": 8000,
+   "high": 30000,
+   "basis": "estimate"
+  },
+  "driveshaft_u_joint": {
+   "low": 3000,
+   "high": 9000,
+   "basis": "estimate"
+  },
+  "starter_failing": {
+   "low": 3500,
+   "high": 12000,
+   "basis": "estimate"
+  },
+  "battery_weak": {
+   "low": 3100,
+   "high": 10800,
+   "basis": "sourced"
+  },
+  "fuel_pump_whine": {
+   "low": 5000,
+   "high": 15000,
+   "basis": "estimate"
+  },
+  "blower_motor_noise": {
+   "low": 2500,
+   "high": 8000,
+   "basis": "estimate"
+  },
+  "tire_cupping_noise": {
+   "low": 2000,
+   "high": 20000,
+   "basis": "estimate"
+  },
+  "tire_object_stuck": {
+   "low": 300,
+   "high": 1500,
+   "basis": "estimate"
+  },
+  "wheel_lug_loose": {
+   "low": 200,
+   "high": 1000,
+   "basis": "estimate"
+  },
+  "alignment_off": {
+   "low": 800,
+   "high": 2000,
+   "basis": "estimate"
+  },
+  "brake_dust_shield_bent": {
+   "low": 300,
+   "high": 1500,
+   "basis": "estimate"
+  },
+  "abs_module_cycling": {
+   "low": 8000,
+   "high": 40000,
+   "basis": "estimate"
+  },
+  "suspension_spring_broken": {
+   "low": 3500,
+   "high": 9000,
+   "basis": "estimate"
+  },
+  "trim_rattle_interior": {
+   "low": 500,
+   "high": 3000,
+   "basis": "estimate"
+  },
+  "unknown_other": {
+   "low": 1000,
+   "high": 2000,
+   "basis": "sourced"
+  }
+ }
+}
