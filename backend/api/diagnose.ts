@@ -69,7 +69,7 @@ export async function POST(req: Request): Promise<Response> {
 
   try {
     const llm = await callLlm({ audioBase64, audioMime, year, make, model, context, followupAnswers, lang });
-    const diagnoses = await enrichCosts(llm.diagnoses, state);
+    const diagnoses = await enrichCosts(llm.diagnoses, state, lang);
 
     const resp: DiagnoseResponse = {
       diagnoses,
