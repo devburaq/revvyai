@@ -44,6 +44,7 @@ ${CODES}
 export function userPrompt(meta: {
   year: string; make: string; model: string; context: NoiseContext;
   followupAnswers?: Record<string, boolean>;
+  lang?: 'en' | 'tr';
 }): string {
   const lines = [
     `Vehicle: ${meta.year} ${meta.make} ${meta.model}`,
@@ -54,6 +55,9 @@ export function userPrompt(meta: {
     for (const [q, a] of Object.entries(meta.followupAnswers)) {
       lines.push(`- "${q}" -> ${a ? 'YES' : 'NO'}`);
     }
+  }
+  if (meta.lang === 'tr') {
+    lines.push('LANGUAGE: Write "title", "explanation", "mechanic_script" and every follow-up question in natural Turkish (Türkçe), as a Turkish mechanic would say it to a car owner. Keep repair_code, urgency and recording_quality values exactly as specified in English.');
   }
   lines.push('The audio clip is attached. Diagnose now.');
   return lines.join('\n');
