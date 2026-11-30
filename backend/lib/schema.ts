@@ -15,6 +15,12 @@ export interface Diagnosis {
   cost_high_usd: number | null;
   cost_source: CostSource;
   mechanic_script: string;   // "tell your mechanic ..." text
+  // Local-currency range (present when the request asked for a localized
+  // market, e.g. lang=tr → TRY). Old clients ignore these fields.
+  cost_low_local?: number;
+  cost_high_local?: number;
+  cost_currency?: 'TRY';
+  cost_local_source?: CostSource;
 }
 
 export interface DiagnoseResponse {
