@@ -4,6 +4,10 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import type { Diagnosis, LlmDiagnosis } from './schema.js';
 import catalog from '../data/repair_catalog.json' with { type: 'json' };
+import costsTr from '../data/repair_costs_tr.json' with { type: 'json' };
+
+type TrRow = { low: number; high: number; basis: 'sourced' | 'estimate' };
+const TR = (costsTr as { rows: Record<string, TrRow> }).rows;
 
 type CatalogRow = {
   repair_code: string; title: string;
@@ -22,6 +26,26 @@ function supabase(): SupabaseClient | null {
 }
 
 export async function enrichCosts(
+  diags: LlmDiagnosis[],
+  state: string,
+  lang: 'en' | 'tr' = 'en',
+): Promise<Diagnosis[]> {
+  const out = await enrichUsd(diags, state);
+  if (lang !== 'tr') return out;
+  return out.map((d) => {
+    const r = TR[d.repair_code];
+    if (!r) return d;
+    return {
+      ...d,
+      cost_low_local: r.low,
+      cost_high_local: r.high,
+      cost_currency: 'TRY' as const,
+      cost_local_source: r.basis === 'sourced' ? 'db' as const : 'estimate' as const,
+    };
+  });
+}
+
+async function enrichUsd(
   diags: LlmDiagnosis[],
   state: string,
 ): Promise<Diagnosis[]> {
